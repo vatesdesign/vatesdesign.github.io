@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сценарные портфели для российского инвестора (2026–2027)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3348;
+    --text: #e4e6ed;
+    --text-muted: #8b8fa3;
+    --accent: #6c8cff;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #facc15;
+    --orange: #fb923c;
+    --cyan: #22d3ee;
+    --purple: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.7rem;
+    color: var(--cyan);
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .disclaimer {
+    background: var(--surface2);
+    border-left: 3px solid var(--orange);
+    padding: 0.7rem 1rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.82rem;
+    color: var(--orange);
+    margin-bottom: 2rem;
+  }
+  .key-conclusion {
+    background: linear-gradient(135deg, rgba(108,140,255,0.12), rgba(34,211,238,0.08));
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .key-conclusion h2 { margin-top: 0; border: none; }
+  .key-conclusion .big-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .key-conclusion .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .metrics-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    flex: 1;
+    min-width: 160px;
+  }
+  .metric-card .value {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .metric-card .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tables-wrapper {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  thead {
+    background: var(--surface2);
+    position: sticky;
+    top: 0;
+  }
+  th {
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td {
+    background: rgba(108,140,255,0.04);
+  }
+  tr.total-row td {
+    font-weight: 700;
+    background: var(--surface2);
+    border-top: 2px solid var(--accent);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-green { background: rgba(74,222,128,0.15); color: var(--green); }
+  .tag-yellow { background: rgba(250,204,21,0.15); color: var(--yellow); }
+  .tag-red { background: rgba(248,113,113,0.15); color: var(--red); }
+  .tag-blue { background: rgba(108,140,255,0.15); color: var(--accent); }
+  .tag-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); }
+  .tag-purple { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .tag-orange { background: rgba(251,146,60,0.15); color: var(--orange); }
+  .risk-low { color: var(--green); }
+  .risk-med { color: var(--yellow); }
+  .risk-high { color: var(--red); }
+  .prob-bar {
+    display: inline-block;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .section-note {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0.8rem 0;
+    border-left: 3px solid var(--border);
+  }
+  .portfolio-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+  .portfolio-header .num {
+    background: var(--accent);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 768px) {
+    body { padding: 1rem; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .metrics-row { flex-direction: column; }
+  }
+  .highlight { color: var(--green); font-weight: 600; }
+  .warning { color: var(--orange); }
+  .negative { color: var(--red); }
+  ul { margin: 0.5rem 0 0.5rem 1.5rem; font-size: 0.85rem; }
+  li { margin-bottom: 0.3rem; }
+  .disclaimer-footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>Сценарные портфели для российского инвестора</h1>
+<p class="subtitle">Капитал: 1 000 000 &#8381; &middot; Брокер: Т-Банк, Мосбиржа &middot; Горизонт: 6–12 мес. и 1–2 года &middot; Июль 2026</p>
+
+<div class="disclaimer">
+  &#9888; Аналитический материал для самостоятельного решения. Не является индивидуальной инвестиционной рекомендацией (ИИР). Не являюсь финансовым/налоговым консультантом.
+</div>
+
+<!-- ==================== KEY CONCLUSION ==================== -->
+<div class="key-conclusion">
+  <h2 style="color:var(--text);">&#128200; Ключевой вывод</h2>
+  <p style="margin-bottom:0.8rem;">Целевая доходность <strong>5–10% в месяц</strong> (80–215% годовых) <span class="warning">недостижима</span> без спекулятивного риска. При ключевой ставке ЦБ <strong>14,25%</strong> потолок доходности надёжных инструментов — 16–18% годовых.</p>
+  <div class="label">Реалистичный диапазон для консервативного портфеля без акций</div>
+  <div class="big-number">1,0–1,45% в месяц <span style="font-size:1rem;color:var(--text-muted);">(12–17,5% годовых после НДФЛ)</span></div>
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="label">Купонный доход</div>
+      <div class="value" style="color:var(--green);">75–85%</div>
+      <div class="label" style="margin-top:0.3rem;">от общей доходности</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Переоценка ОФЗ</div>
+      <div class="value" style="color:var(--yellow);">15–25%</div>
+      <div class="label" style="margin-top:0.3rem;">непредсказуемый компонент</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Ключевая ставка ЦБ</div>
+      <div class="value" style="color:var(--accent);">14,25%</div>
+      <div class="label" style="margin-top:0.3rem;">с 19.06.2026</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Инфляция (май 2026)</div>
+      <div class="value" style="color:var(--orange);">5,3%</div>
+      <div class="label" style="margin-top:0.3rem;">цель ЦБ — 4%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MACRO CONTEXT ==================== -->
+<h2>1. Макроконтекст</h2>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Параметр</th><th>Значение</th><th>Источник</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ключевая ставка ЦБ</td><td><strong>14,25%</strong> (снижена на 25 б.п. 19.06.2026)</td><td>Банк России</td></tr>
+    <tr><td>Прогноз средней ставки 2026</td><td><strong>14,0–14,5%</strong></td><td>Базовый сценарий ЦБ</td></tr>
+    <tr><td>Прогноз средней ставки 2027</td><td><strong>8,0–10,0%</strong></td><td>Базовый сценарий ЦБ</td></tr>
+    <tr><td>Инфляция (май 2026)</td><td><strong>5,3%</strong> годовых</td><td>ЦБ</td></tr>
+    <tr><td>Прогноз инфляции на конец 2026</td><td><strong>4,5–5,5%</strong></td><td>ЦБ</td></tr>
+    <tr><td>Цель по инфляции</td><td><strong>4,0%</strong></td><td>ЦБ</td></tr>
+    <tr><td>Следующее заседание ЦБ</td><td><strong>24.07.2026</strong></td><td>Банк России</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Налоговый режим</h3>
+<ul>
+  <li>Прогрессивная шкала НДФЛ: <strong>13%</strong> — до 2,4 млн &#8381;/год; <strong>15%</strong> — от 2,4 до 5 млн &#8381;.</li>
+  <li>При капитале 1 000 000 &#8381; ставка — <strong>13%</strong>.</li>
+  <li>Купонный доход облагается НДФЛ при каждой выплате (независимо от срока владения).</li>
+  <li>Льгота долгосрочного владения (ЛДВ) — от 3 лет. При горизонте 1–2 года <strong>не действует</strong>.</li>
+  <li>Все доходности ниже указаны <strong>после вычета 13% НДФЛ</strong>.</li>
+</ul>
+
+<!-- ==================== SCENARIOS TABLE ==================== -->
+<h2>2. Сценарии («чёрные лебеди»)</h2>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Сценарий</th>
+      <th>Описание</th>
+      <th>Вероятность</th>
+      <th>Ключевые макро-предпосылки</th>
+      <th>Рубль / Инфляция / Банки / Энергоносители</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td><strong>Базовый: плавное смягчение ДКП</strong></td>
+      <td>Инфляция плавно снижается к цели 4%, ставка идёт вниз к 10–12% к концу 2027</td>
+      <td><span class="prob-bar" style="width:90px;"></span><strong>45%</strong></td>
+      <td>КС 14,0–14,5% в 2026, 8–10% в 2027; инфляция 4,5–5,5% в 2026, к 4% в 2027</td>
+      <td>Рубль в широком диапазоне без обвала; банки стабильны; энергоносители близки к текущим</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td><strong>Инфляционный шок / рост топлива</strong></td>
+      <td>Ускоренная инфляция, ЦБ приостанавливает/разворачивает снижение ставки. Индексация ЖКХ в октябре 2026</td>
+      <td><span class="prob-bar" style="width:40px;"></span><strong>20%</strong></td>
+      <td>Перенос индексации ЖКХ на октябрь 2026; структурный дефицит бюджета; геополитика</td>
+      <td>Рубль под давлением; инфляция 6–8%+; банки стабильны, ставки растут; топливо дорожает</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>Банковский кризис / отток ликвидности</strong></td>
+      <td>Проблемы у части банков, локальные лимиты на снятие. Ускорение кредитования</td>
+      <td><span class="prob-bar" style="width:20px;"></span><strong>10%</strong></td>
+      <td>Ускорение кредитования; рост ставок межбанка; возможны банкротства отдельных банков</td>
+      <td>Рубль волатилен; кризис доверия к отдельным банкам, не ко всей системе</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Валютный/санкционный шок + политический кризис</strong></td>
+      <td>Новые санкции, ограничение валютных операций, геополитическая эскалация</td>
+      <td><span class="prob-bar" style="width:30px;"></span><strong>15%</strong></td>
+      <td>Геополитическая напряжённость (в т.ч. Ближний Восток); возможны ограничения на валютные операции</td>
+      <td>Резкая девальвация рубля; скачок волатильности облигаций; ограничения на конвертацию</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Резкое падение цен на энергоносители</strong></td>
+      <td>Обвал нефти/газа → удар по бюджету. Замедление мировой экономики</td>
+      <td><span class="prob-bar" style="width:20px;"></span><strong>10%</strong></td>
+      <td>Замедление мировой экономики; избыток предложения на энергоносители</td>
+      <td>Рубль слабеет; бюджетный дефицит растёт; инфляция умеренно ускоряется</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="section-note">Сумма вероятностей = 100%. Оценка субъективна, основана на риторике ЦБ и структуре бюджета РФ.</div>
+
+<!-- ==================== ASSET REACTION ==================== -->
+<h2>3. Реакция классов активов по сценариям</h2>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr>
+      <th>Класс активов</th>
+      <th>Базовый (45%)</th>
+      <th>Инфл. шок (20%)</th>
+      <th>Банк. кризис (10%)</th>
+      <th>Валют. шок (15%)</th>
+      <th>Падение энергоносит. (10%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ОФЗ короткие</strong></td>
+      <td>Стабильны, доходность ≈ КС</td>
+      <td>Растут вслед за КС</td>
+      <td><span class="tag tag-green">Бегство в гос. долг</span></td>
+      <td>Проседают на панике</td>
+      <td>Зависят от реакции ЦБ</td>
+    </tr>
+    <tr>
+      <td><strong>ОФЗ длинные</strong></td>
+      <td><span class="tag tag-green">Растут при снижении КС</span></td>
+      <td><span class="tag tag-red">Проседают при росте ставок</span></td>
+      <td>Умеренно растут</td>
+      <td><span class="tag tag-red">Сильно проседают</span></td>
+      <td>Разнонаправленно</td>
+    </tr>
+    <tr>
+      <td><strong>Корп. облигации AA/AAA</strong></td>
+      <td>Стабильны, спред узкий</td>
+      <td>Спред расширяется умеренно</td>
+      <td>Спред растёт у банковских</td>
+      <td><span class="tag tag-red">Спред расширяется значительно</span></td>
+      <td>Спред растёт у сырьевых</td>
+    </tr>
+    <tr>
+      <td><strong>Золото (TGLD)</strong></td>
+      <td>Растёт умеренно (10–15%)</td>
+      <td><span class="tag tag-green">Сильно растёт</span></td>
+      <td><span class="tag tag-green">Бегство в защиту</span></td>
+      <td><span class="tag tag-green">Сильно растёт</span></td>
+      <td>Растёт умеренно</td>
+    </tr>
+    <tr>
+      <td><strong>Денежный рынок</strong></td>
+      <td>Доходность ≈ КС</td>
+      <td>Доходность растёт</td>
+      <td><span class="tag tag-cyan">Высочайшая ликвидность</span></td>
+      <td>Доходность растёт, но реальная покуп. способность падает</td>
+      <td>Доходность ≈ КС</td>
+    </tr>
+    <tr>
+      <td><strong>Юань (CNYM)</strong></td>
+      <td>Умеренный доход</td>
+      <td>Хедж от ослабления рубля</td>
+      <td>Средняя ликвидность</td>
+      <td><span class="tag tag-green">Хедж от девальвации</span></td>
+      <td>Хедж от снижения экспортных доходов</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== PORTFOLIOS ==================== -->
+<h2>4. Портфели по сценариям (1 000 000 &#8381;)</h2>
+
+<!-- Portfolio 1: Base -->
+<div class="portfolio-header">
+  <div class="num">1</div>
+  <h3 style="margin:0;">Базовый сбалансированный портфель</h3>
+  <span class="tag tag-blue">45%</span>
+</div>
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">Баланс между купонным доходом, потенциалом переоценки длинных ОФЗ и защитой через золото. Максимальная доля ликвидных инструментов.</p>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Инструмент</th><th>ISIN</th><th>Класс / рейтинг</th><th>Доля</th><th>Сумма</th><th>Купон</th><th>Год. доходность</th><th>Мес. %</th><th>Мес. &#8381;</th><th>Ликвидность</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>TMON@</strong></td><td>RU000A106DL2</td><td><span class="tag tag-cyan">БПИФ ден. рынок</span></td>
+      <td>5%</td><td>50 000 &#8381;</td><td>Капитализация</td>
+      <td>~11,5%</td><td>0,96%</td><td>~480 &#8381;</td><td><span class="tag tag-green">T+0/T+1</span></td>
+    </tr>
+    <tr>
+      <td><strong>Сбербанк 001P-SBER56</strong></td><td>RU000A10F7R7</td><td><span class="tag tag-purple">Корп. ruAAA</span></td>
+      <td>15%</td><td>150 000 &#8381;</td><td>13,40% ежемес.</td>
+      <td>~12,4%</td><td>1,03%</td><td>~1 550 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr>
+      <td><strong>ПГК 003Р-01</strong></td><td>уточнить</td><td><span class="tag tag-purple">Корп. ruAAA</span></td>
+      <td>15%</td><td>150 000 &#8381;</td><td>~13% ежемес.</td>
+      <td class="highlight">~15,0%</td><td>1,25%</td><td>~1 875 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr>
+      <td><strong>ВТБ Лизинг 001Р-МБ-06</strong></td><td>RU000A10FGN7</td><td><span class="tag tag-blue">Корп. AA</span></td>
+      <td>10%</td><td>100 000 &#8381;</td><td>14,50% ежемес.</td>
+      <td>~12,6%</td><td>1,05%</td><td>~1 260 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr>
+      <td><strong>АФК Система БО 002Р-02</strong></td><td>RU000A10BPZ1</td><td><span class="tag tag-yellow">Корп. AA−</span></td>
+      <td>10%</td><td>100 000 &#8381;</td><td>~22,75% ежемес.</td>
+      <td class="highlight">~16,8%</td><td>1,40%</td><td>~1 680 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr>
+      <td><strong>Позитив Текнолоджис 001Р-03</strong></td><td>уточнить</td><td><span class="tag tag-yellow">Корп. AA−</span></td>
+      <td>15%</td><td>150 000 &#8381;</td><td>14,79 &#8381; ежемес.</td>
+      <td>~15,2%</td><td>1,27%</td><td>~1 900 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr>
+      <td><strong>ОФЗ 26238</strong></td><td>RU000A1038V6</td><td><span class="tag tag-blue">Госдолг, длинная</span></td>
+      <td>20%</td><td>200 000 &#8381;</td><td>7,1%/год (2 раза)</td>
+      <td>~15% <span style="font-size:0.7rem;color:var(--text-muted);">(купон+переоценка)</span></td><td>1,25%</td><td>~2 500 &#8381;</td><td><span class="tag tag-yellow">Риск цены</span></td>
+    </tr>
+    <tr>
+      <td><strong>TGLD@</strong></td><td>—</td><td><span class="tag tag-orange">БПИФ золото</span></td>
+      <td>10%</td><td>100 000 &#8381;</td><td>—</td>
+      <td>~9%</td><td>0,75%</td><td>~750 &#8381;</td><td><span class="tag tag-green">Да</span></td>
+    </tr>
+    <tr class="total-row">
+      <td colspan="3"><strong>ИТОГО</strong></td>
+      <td><strong>100%</strong></td><td><strong>1 000 000 &#8381;</strong></td><td></td>
+      <td><strong>~14,0–14,5%</strong></td><td><strong>~1,17–1,21%</strong></td><td><strong>~11 700–12 100 &#8381;</strong></td><td><strong>~90–95%</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- Benchmark comparison -->
+<h3>Сравнение с бенчмарком (TMON 100%)</h3>
+<div class="comparison-grid">
+  <div class="metric-card">
+    <div class="label">TMON 100% капитала</div>
+    <div class="value" style="color:var(--text-muted);">~11,3–11,8%</div>
+    <div class="label">годовых после комиссии и НДФЛ</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">Диверсифицированный портфель</div>
+    <div class="value" style="color:var(--green);">~14,0–14,5%</div>
+    <div class="label">годовых — <strong>+2,2–3,2 п.п.</strong> (~22–32 тыс. &#8381;/год)</div>
+  </div>
+</div>
+<div class="section-note">За счёт: кредитный спред АА/ААА + переоценка ОФЗ 26238 + более низкая комиссия УК. Плата: умеренный кредитный и процентный риск.</div>
+
+<!-- Portfolio 2: Inflation Shock -->
+<div class="portfolio-header" style="margin-top:2rem;">
+  <div class="num">2</div>
+  <h3 style="margin:0;">Инфляционный шок / рост топлива</h3>
+  <span class="tag tag-orange">20%</span>
+</div>
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">Акцент на флоатерах (индексация купона) и золоте (хедж инфляции). Длинные ОФЗ снижены.</p>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Инструмент</th><th>Класс</th><th>Доля</th><th>Сумма</th><th>Год. доходность</th><th>Мес. %</th><th>Мес. &#8381;</th><th>Ликвидность</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TMON@ / короткие ОФЗ</strong></td><td><span class="tag tag-cyan">Ден. рынок</span></td><td>25%</td><td>250 000 &#8381;</td><td>14%</td><td>1,17%</td><td>~2 925 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>Флоатер (КС+2,5–3,5 п.п., AA/AAA)</strong></td><td><span class="tag tag-blue">Корп. плав. купон</span></td><td>30%</td><td>300 000 &#8381;</td><td class="highlight">16,5%</td><td>1,38%</td><td>~4 125 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>TGLD@ / GOLD</strong></td><td><span class="tag tag-orange">Золото</span></td><td>25%</td><td>250 000 &#8381;</td><td class="highlight">20%</td><td>1,67%</td><td>~4 175 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>CNYM</strong> (Ликвидность. Юань)</td><td><span class="tag tag-cyan">Ден. рынок CNY</span></td><td>10%</td><td>100 000 &#8381;</td><td>6–8% (руб. экв.)</td><td>~0,55%</td><td>~550 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>ОФЗ 26238</strong> (снижена доля)</td><td><span class="tag tag-blue">Госдолг, длинная</span></td><td>10%</td><td>100 000 &#8381;</td><td class="negative">от −8% до −2%</td><td class="negative">от −0,7% до −0,2%</td><td class="negative">от −700 до −200 &#8381;</td><td><span class="tag tag-yellow">С убытком</span></td></tr>
+    <tr class="total-row">
+      <td><strong>ИТОГО</strong></td><td></td><td><strong>100%</strong></td><td><strong>1 000 000 &#8381;</strong></td><td><strong>~11–13% ном.</strong></td><td><strong>~0,9–1,1%</strong></td><td><strong>~9 000–11 000 &#8381;</strong></td><td><strong>~90%</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="section-note">В реальном выражении (при инфляции 7–9%) доходность близка к нулю. Задача портфеля — сохранить номинал и минимизировать реальные потери.</div>
+
+<!-- Portfolio 3: Banking Crisis -->
+<div class="portfolio-header" style="margin-top:2rem;">
+  <div class="num">3</div>
+  <h3 style="margin:0;">Банковский кризис / дефицит ликвидности</h3>
+  <span class="tag tag-red">10%</span>
+</div>
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">Максимальная ликвидность и диверсификация контрагентского риска. Опора на гос. инфраструктуру.</p>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Инструмент</th><th>Класс</th><th>Доля</th><th>Сумма</th><th>Год. доходность</th><th>Мес. %</th><th>Мес. &#8381;</th><th>Ликвидность</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TMON@ / короткие ОФЗ</strong></td><td><span class="tag tag-cyan">Ден. рынок / госдолг</span></td><td>35%</td><td>350 000 &#8381;</td><td>13%</td><td>1,08%</td><td>~3 780 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>Вклады в 2–3 банках</strong> (до 1,4 млн АСВ)</td><td><span class="tag tag-purple">Депозит (вне биржи)</span></td><td>15%</td><td>150 000 &#8381;</td><td>14%</td><td>1,17%</td><td>~1 750 &#8381;</td><td><span class="tag tag-yellow">Частично</span></td></tr>
+    <tr><td><strong>TGLD@ / GOLD</strong></td><td><span class="tag tag-orange">Золото</span></td><td>20%</td><td>200 000 &#8381;</td><td>15%</td><td>1,25%</td><td>~2 500 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>ОФЗ 26238</strong></td><td><span class="tag tag-blue">Госдолг, длинная</span></td><td>20%</td><td>200 000 &#8381;</td><td>от 2% до 12%</td><td>~0,6%</td><td>~1 200 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>Корп. облигации AAA/AA (вне банков)</strong></td><td><span class="tag tag-blue">Корп. облигации</span></td><td>10%</td><td>100 000 &#8381;</td><td>12%</td><td>1,0%</td><td>~1 000 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr class="total-row">
+      <td><strong>ИТОГО</strong></td><td></td><td><strong>100%</strong></td><td><strong>1 000 000 &#8381;</strong></td><td><strong>~9–13%</strong></td><td><strong>~0,8–1,1%</strong></td><td><strong>~8 000–11 000 &#8381;</strong></td><td><strong>~85–90%</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="section-note">Главная цель — не доходность, а диверсификация контрагентского риска. Депозитная часть может быть временно заблокирована в конкретном проблемном банке.</div>
+
+<!-- Portfolio 4: Currency/Sanctions Shock -->
+<div class="portfolio-header" style="margin-top:2rem;">
+  <div class="num">4</div>
+  <h3 style="margin:0;">Валютный/санкционный шок + политический кризис</h3>
+  <span class="tag tag-purple">15%</span>
+</div>
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">Максимальный хедж девальвации через золото и юань. ОФЗ 26238 снижены до минимума.</p>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Инструмент</th><th>Класс</th><th>Доля</th><th>Сумма</th><th>Год. доходность</th><th>Мес. %</th><th>Мес. &#8381;</th><th>Ликвидность</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TGLD@ / GOLD</strong></td><td><span class="tag tag-orange">Золото</span></td><td>30%</td><td>300 000 &#8381;</td><td class="highlight">25%</td><td>2,08%</td><td>~6 250 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>CNYM</strong> (Ликвидность. Юань)</td><td><span class="tag tag-cyan">Ден. рынок CNY</span></td><td>20%</td><td>200 000 &#8381;</td><td>10–15% (руб. экв.)</td><td>~1,0%</td><td>~2 000 &#8381;</td><td><span class="tag tag-yellow">Риск ограничений</span></td></tr>
+    <tr><td><strong>TMON@ / короткие ОФЗ</strong></td><td><span class="tag tag-cyan">Ден. рынок</span></td><td>20%</td><td>200 000 &#8381;</td><td>13% номинально</td><td>1,08%</td><td>~2 165 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>Флоатер / корп. облигации</strong></td><td><span class="tag tag-blue">Корп. облигации</span></td><td>20%</td><td>200 000 &#8381;</td><td>от 5% до 12%</td><td>~0,7%</td><td>~1 400 &#8381;</td><td><span class="tag tag-yellow">С дисконтом</span></td></tr>
+    <tr><td><strong>ОФЗ 26238</strong> (минимум)</td><td><span class="tag tag-blue">Госдолг, длинная</span></td><td>10%</td><td>100 000 &#8381;</td><td class="negative">от −20% до −5%</td><td class="negative">от −1,7% до −0,4%</td><td class="negative">от −1 700 до −400 &#8381;</td><td><span class="tag tag-red">С убытком</span></td></tr>
+    <tr class="total-row">
+      <td><strong>ИТОГО</strong></td><td></td><td><strong>100%</strong></td><td><strong>1 000 000 &#8381;</strong></td><td><strong>от −2% до +18%</strong></td><td><strong>от −0,2% до +1,5%</strong></td><td><strong>от −2 000 до +15 000 &#8381;</strong></td><td><strong>~90%</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="section-note">&#9888; Единственный сценарий, где честная оценка — <strong>диапазон, а не точечная цифра</strong>. Результат зависит от глубины и длительности шока.</div>
+
+<!-- Portfolio 5: Energy Price Crash -->
+<div class="portfolio-header" style="margin-top:2rem;">
+  <div class="num">5</div>
+  <h3 style="margin:0;">Резкое падение цен на энергоносители</h3>
+  <span class="tag tag-yellow">10%</span>
+</div>
+<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;">Ставка на диверсификацию вне сырьевого сектора. Постепенное давление на бюджет и рубль.</p>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Инструмент</th><th>Класс</th><th>Доля</th><th>Сумма</th><th>Год. доходность</th><th>Мес. %</th><th>Мес. &#8381;</th><th>Ликвидность</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TMON@ / короткие ОФЗ</strong></td><td><span class="tag tag-cyan">Ден. рынок / госдолг</span></td><td>30%</td><td>300 000 &#8381;</td><td>13%</td><td>1,08%</td><td>~3 250 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>Корп. облигации не сырьевых AAA/AA</strong></td><td><span class="tag tag-blue">Корп. облигации</span></td><td>30%</td><td>300 000 &#8381;</td><td>12%</td><td>1,0%</td><td>~3 000 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>TGLD@ / GOLD</strong></td><td><span class="tag tag-orange">Золото</span></td><td>20%</td><td>200 000 &#8381;</td><td>14%</td><td>1,17%</td><td>~2 335 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>CNYM</strong> (Ликвидность. Юань)</td><td><span class="tag tag-cyan">Ден. рынок CNY</span></td><td>10%</td><td>100 000 &#8381;</td><td>8%</td><td>~0,67%</td><td>~670 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr><td><strong>ОФЗ 26238</strong></td><td><span class="tag tag-blue">Госдолг, длинная</span></td><td>10%</td><td>100 000 &#8381;</td><td>от −5% до +8%</td><td>~0,1%</td><td>~100 &#8381;</td><td><span class="tag tag-green">Да</span></td></tr>
+    <tr class="total-row">
+      <td><strong>ИТОГО</strong></td><td></td><td><strong>100%</strong></td><td><strong>1 000 000 &#8381;</strong></td><td><strong>~9–12%</strong></td><td><strong>~0,8–1,0%</strong></td><td><strong>~8 000–10 000 &#8381;</strong></td><td><strong>~90%</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== SUMMARY TABLE ==================== -->
+<h2>5. Сводная таблица по портфелям</h2>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr>
+      <th>Сценарий</th>
+      <th>Вероятность</th>
+      <th>Год. доходность</th>
+      <th>Мес. %</th>
+      <th>Мес. &#8381;</th>
+      <th>За 6 мес.</th>
+      <th>Ликвидность</th>
+      <th>Макс. просадка</th>
+      <th>Комментарий</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Базовый</strong></td>
+      <td><span class="prob-bar" style="width:90px;"></span><strong>45%</strong></td>
+      <td class="highlight">~14,0–14,5%</td>
+      <td>1,17–1,21%</td>
+      <td>11 700–12 100 &#8381;</td>
+      <td>~7–7,3%</td>
+      <td><span class="tag tag-green">90–95%</span></td>
+      <td><span class="tag tag-green">5–8%</span></td>
+      <td>Баланс доходности и защиты; выше TMON за счёт кредитного спреда</td>
+    </tr>
+    <tr>
+      <td><strong>Инфляционный шок</strong></td>
+      <td><span class="prob-bar" style="width:40px;"></span><strong>20%</strong></td>
+      <td>~11–13% ном.</td>
+      <td>0,9–1,1%</td>
+      <td>9 000–11 000 &#8381;</td>
+      <td>~5,5–6,5%</td>
+      <td><span class="tag tag-green">~90%</span></td>
+      <td><span class="tag tag-yellow">8–12%</span></td>
+      <td>Номинал сохраняется; реальная покуп. способность может просесть</td>
+    </tr>
+    <tr>
+      <td><strong>Банковский кризис</strong></td>
+      <td><span class="prob-bar" style="width:20px;"></span><strong>10%</strong></td>
+      <td>~9–13%</td>
+      <td>0,8–1,1%</td>
+      <td>8 000–11 000 &#8381;</td>
+      <td>~4,5–6%</td>
+      <td><span class="tag tag-yellow">85–90%</span></td>
+      <td><span class="tag tag-yellow">6–10%</span></td>
+      <td>Диверсификация контрагентского риска; депозитная часть — с оговоркой</td>
+    </tr>
+    <tr>
+      <td><strong>Валютный шок</strong></td>
+      <td><span class="prob-bar" style="width:30px;"></span><strong>15%</strong></td>
+      <td>от −2% до +18%</td>
+      <td>−0,2%..+1,5%</td>
+      <td>−2 000..+15 000 &#8381;</td>
+      <td>от −8% до +10%</td>
+      <td><span class="tag tag-green">~90%</span></td>
+      <td><span class="tag tag-red">10–15%</span></td>
+      <td>Широкий разброс; золото и юань — ключевые хеджи</td>
+    </tr>
+    <tr>
+      <td><strong>Падение энергоносителей</strong></td>
+      <td><span class="prob-bar" style="width:20px;"></span><strong>10%</strong></td>
+      <td>~9–12%</td>
+      <td>0,8–1,0%</td>
+      <td>8 000–10 000 &#8381;</td>
+      <td>~4,3–5,5%</td>
+      <td><span class="tag tag-green">~90%</span></td>
+      <td><span class="tag tag-yellow">6–9%</span></td>
+      <td>Диверсификация вне сырьевого сектора</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== REALISTIC ASSESSMENT ==================== -->
+<h2>6. Честная оценка целевой доходности 5–10% в месяц</h2>
+
+<div class="key-conclusion" style="border-color: var(--orange);">
+  <p><strong>5–10% в месяц = 80–215% годовых.</strong> Это <span class="warning">недостижимо</span> для консервативного портфеля без акций и без плеча.</p>
+</div>
+
+<div class="tables-wrapper">
+<table>
+  <thead>
+    <tr><th>Источник доходности</th><th>Доля в портфеле</th><th>Доходность</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Купонный доход (облигации, денежный рынок)</td><td>70–85%</td><td>12–18% годовых</td></tr>
+    <tr><td>Переоценка тела длинных ОФЗ (при снижении ставки)</td><td>15–30%</td><td>0–15% годовых <span style="color:var(--text-muted);font-size:0.8rem;">(разовый, не гарантированный)</span></td></tr>
+    <tr><td>Золото (TGLD)</td><td>10–30%</td><td>5–25% годовых <span style="color:var(--text-muted);font-size:0.8rem;">(волатильно)</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p style="font-size:0.9rem;"><strong>Реалистичный диапазон:</strong> <span class="highlight">0,8–1,45% в месяц (10–17,5% годовых)</span></p>
+
+<p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.8rem;">Для достижения 5–10% в месяц потребовались бы:</p>
+<ul>
+  <li>Акции второго-третьего эшелона (высокий кредитный и рыночный риск)</li>
+  <li>Высокодоходные облигации сомнительных эмитентов (риск дефолта)</li>
+  <li>Срочный рынок и плечо (риск полной потери капитала)</li>
+</ul>
+<p style="font-size:0.85rem;"><strong class="warning">Всё это противоречит приоритету сохранения капитала.</strong></p>
+
+<!-- ==================== RECOMMENDATION ==================== -->
+<h2>7. Рекомендация</h2>
+
+<div class="key-conclusion">
+  <p><strong>Базовый портфель (раздел 4.1)</strong> — основной компромисс между доходностью и защитой.</p>
+  <div class="metrics-row" style="margin-top:1rem;">
+    <div class="metric-card" style="border-color:var(--accent);">
+      <div class="label">При усилении инфляции</div>
+      <div class="value" style="font-size:1rem;">→ Инфляционный шок</div>
+      <div class="label" style="margin-top:0.3rem;">Больше флоатеров и золота</div>
+    </div>
+    <div class="metric-card" style="border-color:var(--green);">
+      <div class="label">При быстром снижении КС</div>
+      <div class="value" style="font-size:1rem;">→ Больше длинных ОФЗ</div>
+      <div class="label" style="margin-top:0.3rem;">ОФЗ 26238, 26243, 26248 — переоценка тела</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LIMITATIONS ==================== -->
+<h2>8. Ограничения анализа</h2>
+
+<ul>
+  <li><strong>001P-25R</strong> и <strong>БО-002Р-01</strong> исключены — без точного ISIN невозможно подтвердить параметры.</li>
+  <li>Конкретные короткие ОФЗ и корпоративные флоатеры нужно выбирать на дату сделки в стакане Т‑Банка.</li>
+  <li>Вероятности сценариев — субъективная экспертная оценка, не статистическая модель.</li>
+  <li>Месячная доходность = годовая ÷ 12 (без сложного процента). При реинвестировании купонов эффект будет выше.</li>
+  <li>Доступность <strong>CNYM</strong> уточняйте в приложении Т‑Банка — не все брокеры дают прямой доступ.</li>
+  <li><strong>TGLD</strong> имеет высокую комиссию УК (~2,37%). Альтернатива — <strong>GOLD</strong> (ВИМ) с более низкой комиссией.</li>
+  <li>Перед покупкой проверьте в терминале Т‑Банка: YTM, дату погашения/оферты, периодичность купонов, объём торгов, спред, тип выпуска.</li>
+</ul>
+
+<div class="disclaimer-footer">
+  Аналитический отчёт &middot; Июль 2026 &middot; Капитал: 1 000 000 &#8381; &middot; Брокер: Т-Банк, Мосбиржа<br>
+  Не является индивидуальной инвестиционной рекомендацией. Все доходности указаны после вычета 13% НДФЛ.
+</div>
+
+</body>
+</html>
