@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Итоговые сценарные портфели — 1 000 000 ₽</title>
+  <style>
+    :root {
+      --ink: #1a2733;
+      --muted: #5b6875;
+      --navy: #173d5e;
+      --blue: #2e6e9e;
+      --line: #d4dde5;
+      --soft: #f5f8fa;
+      --green: #256447;
+      --green-bg: #eaf5ee;
+      --gold: #795b00;
+      --gold-bg: #fff5d9;
+      --red: #8c3737;
+      --red-bg: #fbecee;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #edf1f4;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 10.6pt;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .document {
+      width: min(210mm, 100%);
+      margin: 16px auto;
+      background: #fff;
+      padding: 14mm 14mm 16mm;
+      box-shadow: 0 2px 18px rgba(20, 35, 50, .13);
+    }
+
+    header {
+      border-top: 7px solid var(--navy);
+      padding-top: 10mm;
+      margin-bottom: 9mm;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 8.5pt;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 25pt;
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    h2 {
+      margin: 13mm 0 5mm;
+      padding-top: 4mm;
+      border-top: 2px solid var(--navy);
+      color: var(--navy);
+      font-size: 16pt;
+      line-height: 1.2;
+      break-after: avoid;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 13pt;
+      line-height: 1.22;
+    }
+
+    p {
+      margin: 0 0 3.5mm;
+    }
+
+    .sub {
+      max-width: 145mm;
+      margin: 9px 0 0;
+      color: #405364;
+      font-size: 11.2pt;
+    }
+
+    .intro {
+      color: #3d4f5d;
+    }
+
+    .scenario {
+      margin: 0 0 10mm;
+      padding: 5.5mm 5.5mm 0;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--navy);
+      break-inside: avoid-page;
+    }
+
+    .scenario-head {
+      display: flex;
+      gap: 8mm;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4mm;
+    }
+
+    .description {
+      margin: 2mm 0 0;
+      color: #455766;
+    }
+
+    .tag {
+      display: inline-block;
+      flex: 0 0 auto;
+      padding: 1.4mm 2.6mm;
+      border-radius: 10mm;
+      font-size: 8.2pt;
+      font-weight: 800;
+      white-space: nowrap;
+      background: #e8f1f7;
+      color: #245a83;
+    }
+
+    .tag.gold {
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+
+    .tag.green {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .tag.red {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.5mm;
+      margin: 4mm 0 5mm;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 2.5mm;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .metric .k {
+      display: block;
+      color: var(--muted);
+      font-size: 7.2pt;
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .metric .v {
+      display: block;
+      margin-top: 1mm;
+      color: var(--navy);
+      font-size: 10.5pt;
+      font-weight: 800;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0 -0.5mm 3.5mm;
+      padding: 0 .5mm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 8.15pt;
+      line-height: 1.28;
+      break-inside: auto;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+      break-after: auto;
+    }
+
+    th {
+      padding: 2.3mm 1.8mm;
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      vertical-align: bottom;
+      font-size: 7.4pt;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+    }
+
+    td {
+      padding: 2.2mm 1.8mm;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f7f9fb;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .total td {
+      background: #eaf1f6 !important;
+      color: var(--navy);
+      font-weight: 800;
+      border-top: 2px solid var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: .7mm 1.5mm;
+      border-radius: 9mm;
+      font-size: 7pt;
+      font-weight: 800;
+      line-height: 1.12;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .high {
+      background: #e8f4ec;
+      color: #1e5d3e;
+    }
+
+    .medium {
+      background: #fff0d1;
+      color: #805000;
+    }
+
+    .low {
+      background: #eaf1f7;
+      color: #285b81;
+    }
+
+    .comment {
+      margin: 0 -5.5mm;
+      padding: 3.2mm 5.5mm 4.5mm;
+      color: #3d4e5d;
+      background: #f7f9fb;
+      border-top: 1px solid var(--line);
+      font-size: 8.7pt;
+    }
+
+    .footnote {
+      margin: 4mm 0 0;
+      padding: 3mm 3.5mm;
+      background: #fff5da;
+      border-left: 3px solid #9a6f00;
+      color: #604600;
+      font-size: 8.3pt;
+    }
+
+    .comparison {
+      font-size: 8.25pt;
+    }
+
+    .comparison th {
+      font-size: 7.1pt;
+    }
+
+    .comparison td {
+      padding: 2.35mm 1.65mm;
+    }
+
+    .small {
+      font-size: 8.2pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 11mm;
+      }
+
+      body {
+        background: #fff;
+        font-size: 10.1pt;
+      }
+
+      .document {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      header {
+        padding-top: 7mm;
+      }
+
+      .scenario {
+        break-inside: avoid-page;
+      }
+
+      table {
+        page-break-inside: auto;
+      }
+
+      tr {
+        page-break-inside: avoid;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      h2 {
+        page-break-after: avoid;
+      }
+
+      .print-break {
+        break-before: page;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
+      .document {
+        padding: 24px 16px;
+        margin: 0;
+      }
+
+      .scenario {
+        padding: 18px 14px 0;
+      }
+
+      .scenario-head {
+        display: block;
+      }
+
+      .tag {
+        margin-top: 8px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header>
+      <p class="eyebrow">Российский рынок · без акций · печатная версия</p>
+      <h1>Итоговые портфели по сценариям</h1>
+      <p class="sub">
+        Сценарные конструкции на 1 000 000 ₽ с приоритетом сохранения капитала,
+        управляемой ликвидности и консервативной оценки доходности.
+      </p>
+    </header>
+
+    <p class="intro">
+      Доходность указана как ориентир до НДФЛ, комиссий, НКД, спредов и изменения
+      рыночных цен. Месячная величина — условный средний эквивалент годового диапазона,
+      а не гарантированная выплата.
+    </p>
+
+    <section class="scenario">
+      <div class="scenario-head">
+        <div>
+          <h3>1. Базовая дезинфляция / мягкая нормализация</h3>
+          <p class="description">
+            Ставки постепенно снижаются, инфляция остаётся под контролем. Доход формируют
+            денежный рынок, ОФЗ и качественные корпоративные облигации умеренной дюрации.
+          </p>
+        </div>
+        <span class="tag green">Базовый режим</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="k">Вероятность</span><span class="v">около 45%</span></div>
+        <div class="metric"><span class="k">Высокая ликвидность</span><span class="v">30%</span></div>
+        <div class="metric"><span class="k">Доходность в год</span><span class="v">12,0–14,0%</span></div>
+        <div class="metric"><span class="k">Эквивалент в месяц</span><span class="v">10 000–11 700 ₽</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:15%">
+            <col style="width:25%">
+            <col style="width:10%">
+            <col style="width:7%">
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:21%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Класс актива</th>
+              <th>Инструмент / пример</th>
+              <th class="num">Сумма</th>
+              <th class="num">Доля</th>
+              <th>Ликвидность</th>
+              <th>Риск</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Денежный рынок</td>
+              <td>LQDT или TMON</td>
+              <td class="num">250 000 ₽</td>
+              <td class="num">25%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий</span></td>
+              <td>Резерв и плавающая доходность денежного рынка</td>
+            </tr>
+            <tr>
+              <td>ОФЗ</td>
+              <td>Короткие и среднесрочные ОФЗ, например SU26245 / SU26238</td>
+              <td class="num">300 000 ₽</td>
+              <td class="num">30%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий–средний</span></td>
+              <td>Государственный кредитный риск и купонный доход</td>
+            </tr>
+            <tr>
+              <td>Корпоративные облигации</td>
+              <td>Сбер, ВТБ, РЖД, Газпром; рейтинг от AA / ruAAA</td>
+              <td class="num">250 000 ₽</td>
+              <td class="num">25%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Повышение купонной доходности при контроле качества</td>
+            </tr>
+            <tr>
+              <td>Золото</td>
+              <td>TGLD или аналогичный биржевой фонд</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Диверсификация и защита от стрессов</td>
+            </tr>
+            <tr>
+              <td>Облигационный фонд</td>
+              <td>TMOS BOND или аналог без акций</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Диверсификация облигационной части</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2">Итого</td>
+              <td class="num">1 000 000 ₽</td>
+              <td class="num">100%</td>
+              <td colspan="3">Высоколиквидная часть: 300 000 ₽ (30%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="comment">
+        <strong>Сильная сторона:</strong> наиболее универсальный баланс доходности и мобильности.
+        <strong>Слабая сторона:</strong> корпоративный кредит и облигационные фонды могут временно
+        снижаться при расширении спредов или росте ставок.
+      </p>
+    </section>
+
+    <section class="scenario">
+      <div class="scenario-head">
+        <div>
+          <h3>2. Инфляционный и валютный стресс</h3>
+          <p class="description">
+            Инфляция ускоряется, рубль испытывает давление. Приоритет смещается к золоту,
+            фондам денежного рынка и ограниченной валютной экспозиции.
+          </p>
+        </div>
+        <span class="tag gold">Защита покупательной способности</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="k">Вероятность</span><span class="v">около 20–25%</span></div>
+        <div class="metric"><span class="k">Высокая ликвидность</span><span class="v">30%</span></div>
+        <div class="metric"><span class="k">Доходность в год</span><span class="v">9,0–15,0%*</span></div>
+        <div class="metric"><span class="k">Эквивалент в месяц</span><span class="v">7 500–12 500 ₽*</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:15%">
+            <col style="width:25%">
+            <col style="width:10%">
+            <col style="width:7%">
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:21%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Класс актива</th>
+              <th>Инструмент / пример</th>
+              <th class="num">Сумма</th>
+              <th class="num">Доля</th>
+              <th>Ликвидность</th>
+              <th>Риск</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Золото</td>
+              <td>TGLD или аналогичный биржевой фонд</td>
+              <td class="num">300 000 ₽</td>
+              <td class="num">30%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний–высокий</span></td>
+              <td>Хедж инфляционного, валютного и геополитического риска</td>
+            </tr>
+            <tr>
+              <td>Денежный рынок</td>
+              <td>LQDT или TMON</td>
+              <td class="num">250 000 ₽</td>
+              <td class="num">25%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий</span></td>
+              <td>Ликвидность и адаптация к высокой ставке</td>
+            </tr>
+            <tr>
+              <td>Валютная экспозиция</td>
+              <td>CNYM или аналогичный доступный инструмент на юань</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний–высокий</span></td>
+              <td>Частичная защита от ослабления рубля</td>
+            </tr>
+            <tr>
+              <td>ОФЗ</td>
+              <td>Короткие ОФЗ и/или флоатеры без чрезмерной дюрации</td>
+              <td class="num">200 000 ₽</td>
+              <td class="num">20%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Доходная часть с ограниченным процентным риском</td>
+            </tr>
+            <tr>
+              <td>Корпоративные облигации</td>
+              <td>Короткие выпуски крупных эмитентов высокого рейтинга</td>
+              <td class="num">150 000 ₽</td>
+              <td class="num">15%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Дополнительный купон без концентрации</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2">Итого</td>
+              <td class="num">1 000 000 ₽</td>
+              <td class="num">100%</td>
+              <td colspan="3">Высоколиквидная часть: 300 000 ₽ (30%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="comment">
+        <strong>Сильная сторона:</strong> лучшая защита покупательной способности.
+        <strong>Слабая сторона:</strong> золото и валютная часть волатильны; диапазон доходности
+        не является купонным прогнозом.
+      </p>
+    </section>
+
+    <section class="scenario">
+      <div class="scenario-head">
+        <div>
+          <h3>3. Кризис ликвидности / банковский стресс</h3>
+          <p class="description">
+            Рыночная паника или ухудшение условий фондирования. Цель — не максимальный купон,
+            а быстрая реализуемость и минимальная зависимость от отдельного корпоративного заёмщика.
+          </p>
+        </div>
+        <span class="tag red">Максимальная ликвидность</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="k">Вероятность</span><span class="v">около 10–15%</span></div>
+        <div class="metric"><span class="k">Высокая ликвидность</span><span class="v">55%</span></div>
+        <div class="metric"><span class="k">Доходность в год</span><span class="v">10,0–12,5%</span></div>
+        <div class="metric"><span class="k">Эквивалент в месяц</span><span class="v">8 300–10 400 ₽</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:15%">
+            <col style="width:25%">
+            <col style="width:10%">
+            <col style="width:7%">
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:21%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Класс актива</th>
+              <th>Инструмент / пример</th>
+              <th class="num">Сумма</th>
+              <th class="num">Доля</th>
+              <th>Ликвидность</th>
+              <th>Риск</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Денежный рынок</td>
+              <td>LQDT и/или TMON; при возможности разделить между фондами</td>
+              <td class="num">400 000 ₽</td>
+              <td class="num">40%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий</span></td>
+              <td>Основной резерв ликвидности</td>
+            </tr>
+            <tr>
+              <td>ОФЗ</td>
+              <td>Короткие и среднесрочные наиболее ликвидные выпуски</td>
+              <td class="num">250 000 ₽</td>
+              <td class="num">25%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий–средний</span></td>
+              <td>Государственный риск и быстрая реализуемость</td>
+            </tr>
+            <tr>
+              <td>Золото</td>
+              <td>TGLD или аналогичный биржевой фонд</td>
+              <td class="num">150 000 ₽</td>
+              <td class="num">15%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Страховой актив для системного стресса</td>
+            </tr>
+            <tr>
+              <td>Корпоративные облигации</td>
+              <td>Крупные ликвидные эмитенты, короткие выпуски</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Небольшая доходная надбавка</td>
+            </tr>
+            <tr>
+              <td>ОФЗ / облигационный фонд</td>
+              <td>Дополнительный короткий ОФЗ или консервативный облигационный фонд</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий–средний</span></td>
+              <td>Диверсификация без увеличения кредита</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2">Итого</td>
+              <td class="num">1 000 000 ₽</td>
+              <td class="num">100%</td>
+              <td colspan="3">Высоколиквидная часть: 550 000 ₽ (55%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="comment">
+        <strong>Сильная сторона:</strong> наибольшая готовность к продаже или перераспределению активов.
+        <strong>Слабая сторона:</strong> ожидаемая доходность ниже, чем у портфелей с большей
+        дюрацией и кредитным риском.
+      </p>
+    </section>
+
+    <section class="scenario">
+      <div class="scenario-head">
+        <div>
+          <h3>4. Снижение ставок / рост цен облигаций</h3>
+          <p class="description">
+            Инфляция замедляется быстрее ожиданий, ключевая ставка снижается, а средние и длинные
+            ОФЗ получают потенциал ценового роста. Дюрация увеличивается, но ликвидный резерв сохраняется.
+          </p>
+        </div>
+        <span class="tag">Доходность через дюрацию</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="k">Вероятность</span><span class="v">около 10–15%</span></div>
+        <div class="metric"><span class="k">Высокая ликвидность</span><span class="v">30%</span></div>
+        <div class="metric"><span class="k">Доходность в год</span><span class="v">11,0–15,0%</span></div>
+        <div class="metric"><span class="k">Эквивалент в месяц</span><span class="v">9 200–12 500 ₽</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:15%">
+            <col style="width:25%">
+            <col style="width:10%">
+            <col style="width:7%">
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:21%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Класс актива</th>
+              <th>Инструмент / пример</th>
+              <th class="num">Сумма</th>
+              <th class="num">Доля</th>
+              <th>Ликвидность</th>
+              <th>Риск</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ОФЗ средней и длинной дюрации</td>
+              <td>ОФЗ 2030-х–2040-х, например SU26238 / SU26243</td>
+              <td class="num">350 000 ₽</td>
+              <td class="num">35%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний–высокий</span></td>
+              <td>Потенциал роста цены при снижении ставок</td>
+            </tr>
+            <tr>
+              <td>Денежный рынок</td>
+              <td>LQDT или TMON</td>
+              <td class="num">200 000 ₽</td>
+              <td class="num">20%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge low">Низкий</span></td>
+              <td>Резерв для ребалансировки</td>
+            </tr>
+            <tr>
+              <td>ОФЗ короткие / средние</td>
+              <td>Диверсифицированная лестница ОФЗ</td>
+              <td class="num">150 000 ₽</td>
+              <td class="num">15%</td>
+              <td><span class="badge high">Высокая</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Снижение концентрации в длинной дюрации</td>
+            </tr>
+            <tr>
+              <td>Корпоративные облигации</td>
+              <td>Качественные выпуски крупных эмитентов, AA / ruAAA</td>
+              <td class="num">200 000 ₽</td>
+              <td class="num">20%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Купонная надбавка к ОФЗ</td>
+            </tr>
+            <tr>
+              <td>Золото</td>
+              <td>TGLD или аналогичный фонд</td>
+              <td class="num">100 000 ₽</td>
+              <td class="num">10%</td>
+              <td><span class="badge medium">Средняя</span></td>
+              <td><span class="badge medium">Средний</span></td>
+              <td>Защита от ошибки сценария</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2">Итого</td>
+              <td class="num">1 000 000 ₽</td>
+              <td class="num">100%</td>
+              <td colspan="3">Высоколиквидная часть: 300 000 ₽ (30%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="comment">
+        <strong>Сильная сторона:</strong> максимальный потенциал сочетания купонного дохода и
+        ценовой переоценки. <strong>Слабая сторона:</strong> наиболее чувствителен к росту
+        доходностей ОФЗ и новому инфляционному импульсу.
+      </p>
+    </section>
+
+    <section class="print-break">
+      <h2>Сравнение итоговых портфелей</h2>
+
+      <div class="table-wrap">
+        <table class="comparison">
+          <colgroup>
+            <col style="width:19%">
+            <col style="width:10%">
+            <col style="width:14%">
+            <col style="width:13%">
+            <col style="width:11%">
+            <col style="width:11%">
+            <col style="width:12%">
+            <col style="width:10%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Сценарий</th>
+              <th>Вероятность</th>
+              <th>Доход в месяц*</th>
+              <th>Доходность в год*</th>
+              <th>Высокая ликвидность</th>
+              <th>Защита от инфляции</th>
+              <th>Защита от банковского стресса</th>
+              <th>Общий риск</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Базовая дезинфляция</strong></td>
+              <td class="center">≈45%</td>
+              <td class="num">10 000–11 700 ₽</td>
+              <td class="num">12,0–14,0%</td>
+              <td class="center">30%</td>
+              <td class="center"><span class="badge medium">Средняя</span></td>
+              <td class="center"><span class="badge medium">Средняя</span></td>
+              <td class="center"><span class="badge medium">Средний</span></td>
+            </tr>
+            <tr>
+              <td><strong>Инфляционный / валютный стресс</strong></td>
+              <td class="center">≈20–25%</td>
+              <td class="num">7 500–12 500 ₽</td>
+              <td class="num">9,0–15,0%</td>
+              <td class="center">30%</td>
+              <td class="center"><span class="badge high">Высокая</span></td>
+              <td class="center"><span class="badge medium">Средняя</span></td>
+              <td class="center"><span class="badge medium">Средний–высокий</span></td>
+            </tr>
+            <tr>
+              <td><strong>Кризис ликвидности / банковский стресс</strong></td>
+              <td class="center">≈10–15%</td>
+              <td class="num">8 300–10 400 ₽</td>
+              <td class="num">10,0–12,5%</td>
+              <td class="center">55%</td>
+              <td class="center"><span class="badge medium">Средняя</span></td>
+              <td class="center"><span class="badge high">Высокая</span></td>
+              <td class="center"><span class="badge low">Низкий–средний</span></td>
+            </tr>
+            <tr>
+              <td><strong>Снижение ставок / рост ОФЗ</strong></td>
+              <td class="center">≈10–15%</td>
+              <td class="num">9 200–12 500 ₽</td>
+              <td class="num">11,0–15,0%</td>
+              <td class="center">30%</td>
+              <td class="center"><span class="badge low">Низкая–средняя</span></td>
+              <td class="center"><span class="badge medium">Средняя</span></td>
+              <td class="center"><span class="badge medium">Средний–высокий</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footnote">
+        * До налогов, комиссий, НКД, спредов и возможных ценовых изменений. Для
+        инфляционно-валютного сценария доходность золота и валютной части не является
+        предсказуемым купоном; приведённый диапазон отражает возможный результат всего портфеля.
+      </p>
+
+      <p class="small" style="margin-top:5mm">
+        Перед покупкой необходимо проверить в Т-Банке доступность инструментов, текущую доходность
+        к погашению, оферты, амортизацию, рейтинг, ликвидность стакана и актуальный состав фондов.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
