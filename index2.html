@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avian Branding — Heritage Brand Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F3EC;--ivory-deep:#EDE7DB;--charcoal:#1C1A17;--charcoal-soft:#2E2B26;--stone:#7A7066;--bronze:#8B6B3D;--parchment:#F0EBE1;--warm:#E8E0D0;--border:#D8D0BE;--serif:'Fraunces',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--charcoal);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(28,26,23,.18)}
+::selection{background:rgba(139,107,61,.18)}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(247,243,236,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 2rem}
+.nav-logo{font-family:var(--serif);font-size:14px;letter-spacing:.45em;font-weight:400}
+.nav-links{display:none;align-items:center;gap:2.5rem}
+.nav-link{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);font-weight:500;transition:color .2s}
+.nav-link:hover{color:var(--charcoal)}
+.nav-cta{display:none;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--charcoal);font-weight:500;border-bottom:1px solid rgba(28,26,23,.4);padding-bottom:2px}
+.nav-toggle{background:none;border:none;cursor:pointer;color:var(--charcoal);padding:4px}
+.nav-mobile{display:none;border-top:1px solid var(--border);padding:1.5rem 2rem;flex-direction:column;gap:1.25rem}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);font-weight:500}
+.hero{padding-top:52px;min-height:100vh;display:grid;grid-template-columns:1fr}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between;padding:4rem 2rem 3rem;border-bottom:1px solid var(--border);min-height:72vh}
+.hero-label{font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:var(--stone);font-weight:500;margin-bottom:3.5rem;display:block}
+.hero-h1{font-family:var(--serif);font-size:clamp(58px,8vw,108px);font-weight:400;line-height:.96;letter-spacing:-.01em}
+.hero-h1 em{font-weight:300;font-style:italic}
+.hero-bottom{margin-top:4rem}
+.hero-desc{font-size:14px;line-height:1.82;color:var(--stone);font-weight:300;max-width:360px;margin-bottom:2.5rem}
+.hero-ctas{display:flex;flex-direction:column;gap:.75rem}
+.cta-link{display:inline-flex;align-items:center;gap:1.25rem;font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--charcoal);width:fit-content}
+.cta-link.sec{color:var(--stone)}
+.cta-line{display:inline-block;width:40px;border-top:1px solid currentColor;transition:width .5s;opacity:.5}
+.cta-link:not(.sec) .cta-line{opacity:1}
+.cta-link:hover .cta-line{width:64px}
+.hero-visual{background:var(--charcoal);min-height:65vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(247,243,236,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(247,243,236,.025) 1px,transparent 1px);background-size:44px 44px}
+.hero-falcon{position:relative;z-index:1;width:clamp(180px,28vw,300px)}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;border-top:1px solid rgba(247,243,236,.08);display:flex}
+.hero-stat{flex:1;padding:1.5rem 1rem;text-align:center;border-right:1px solid rgba(247,243,236,.08)}
+.hero-stat:last-child{border-right:none}
+.stat-n{font-family:var(--serif);font-size:24px;font-weight:300;color:rgba(247,243,236,.75);line-height:1}
+.stat-l{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,243,236,.3);font-weight:500;margin-top:.5rem;display:block}
+.categories{border-top:1px solid var(--border)}
+.cat-row{display:flex;flex-direction:column;gap:1.5rem;padding:2rem;border-bottom:1px solid var(--border);transition:background .3s;color:inherit}
+.cat-row:hover{background:rgba(237,231,219,.5)}
+.cat-num{font-family:var(--serif);font-size:28px;font-weight:300;color:rgba(122,112,102,.25);line-height:1}
+.cat-sub{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);font-weight:500;margin-bottom:.5rem}
+.cat-title{font-family:var(--serif);font-size:clamp(24px,2.8vw,36px);font-weight:400;color:var(--charcoal);line-height:1.15}
+.cat-desc{font-size:13px;line-height:1.78;color:var(--stone);font-weight:300}
+.cat-explore{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);font-weight:500;display:flex;align-items:center;gap:.75rem}
+.cat-explore-line{display:inline-block;width:24px;border-top:1px solid currentColor}
+.cat-explore-cell{display:none}
+.featured{border-top:1px solid var(--border)}
+.feat-bar{padding:1.25rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.feat-bar-l{display:flex;align-items:center;gap:1.5rem}
+.bar-div{display:inline-block;width:1px;height:12px;background:var(--border)}
+.lbl{font-size:9px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.lbl-st{color:var(--stone)}.lbl-br{color:var(--bronze)}
+.feat-price{display:flex;align-items:baseline;gap:1rem}
+.price-n{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--charcoal);line-height:1}
+.feat-grid{display:grid;grid-template-columns:1fr}
+.feat-assets{border-bottom:1px solid var(--border)}
+.feat-main{background:var(--charcoal);display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.feat-main svg{width:52%;max-width:260px}
+.feat-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border)}
+.asset-c{display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:2rem;border-right:1px solid var(--border)}
+.asset-c:last-child{border-right:none}
+.asset-pale{background:var(--ivory-deep)}
+.lockup{display:flex;flex-direction:column;align-items:center}
+.lockup svg{width:48px;margin-bottom:.625rem}
+.lockup-name{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--charcoal);text-align:center}
+.lockup-sub{font-size:6px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);font-weight:500;margin-top:2px}
+.feat-details{padding:3.5rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.feat-h2{font-family:var(--serif);font-size:clamp(34px,3.5vw,52px);font-weight:400;line-height:1.04;color:var(--charcoal);margin-bottom:1.75rem}
+.feat-h2 em{font-weight:300;font-style:italic}
+.feat-desc{font-size:14px;line-height:1.82;color:var(--stone);font-weight:300;max-width:380px;margin-bottom:2.5rem}
+.orn{display:block;width:96px;margin-bottom:2.5rem}
+.spec{padding:1rem 0;border-bottom:1px solid var(--border);display:flex;align-items:baseline;justify-content:space-between;gap:2rem}
+.spec-t{font-size:12px;font-weight:500;color:var(--charcoal);letter-spacing:.03em;white-space:nowrap}
+.spec-d{font-size:11px;color:var(--stone);font-weight:300;text-align:right}
+.feat-actions{margin-top:2.5rem;display:flex;gap:.75rem}
+.btn-p{flex:1;background:var(--charcoal);color:var(--ivory);font-size:9px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;padding:1rem;text-align:center;transition:background .3s;display:block}
+.btn-p:hover{background:var(--charcoal-soft)}
+.btn-s{padding:1rem 1.75rem;border:1px solid var(--charcoal);font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;text-align:center;transition:all .3s;display:block}
+.btn-s:hover{background:var(--charcoal);color:var(--ivory)}
+.manifesto{border-top:1px solid var(--border);background:var(--parchment)}
+.mani-grid{display:grid;grid-template-columns:1fr}
+.mani-left{padding:5rem 2rem 3rem;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--border)}
+.sec-label{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--stone);font-weight:500;margin-bottom:2.5rem;display:block}
+.mani-h2{font-family:var(--serif);font-size:clamp(32px,4vw,54px);font-weight:300;line-height:1.08;color:var(--charcoal);margin-bottom:3rem}
+.mani-h2 em{font-style:italic}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr}
+.cmp{padding:2rem 1.5rem 2.5rem;display:flex;flex-direction:column;border-right:1px solid var(--border)}
+.cmp:last-child{border-right:none;background:var(--ivory)}
+.cmp-lbl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:2rem}
+.cmp-trad{color:rgba(122,112,102,.4)}.cmp-avian{color:var(--bronze)}
+.cmp-vis{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 0}
+.cmp-h3{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--charcoal);margin-bottom:.75rem}
+.cmp-h3.mt{color:rgba(122,112,102,.7);font-weight:300}
+.cmp-list{list-style:none}
+.cmp-list li{display:flex;align-items:center;gap:.5rem;font-size:11px;font-weight:300;color:var(--charcoal);margin-bottom:.5rem}
+.cmp-list li.mt{color:rgba(122,112,102,.5)}
+.d{display:inline-block;width:12px;border-top:1px solid rgba(122,112,102,.3)}
+.d-br{border-color:rgba(139,107,61,.6)}
+.avian-kit{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:160px}
+.avian-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.dk-box{background:var(--charcoal);padding:10px}
+.dk-box svg{width:32px;height:35px}
+.avian-type{width:100%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:8px;margin-top:4px}
+.avian-type span{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--charcoal)}
+.pull-row{border-top:1px solid var(--border);padding:4rem 2rem 5rem;text-align:center}
+.pull-q{font-family:var(--serif);font-size:clamp(20px,2.8vw,36px);font-weight:300;font-style:italic;color:var(--charcoal);line-height:1.38;max-width:720px;margin:0 auto}
+.orn-c{display:block;width:64px;margin:0 auto 2.5rem}
+.apps{border-top:1px solid var(--border)}
+.apps-hdr{padding:2rem;border-bottom:1px solid var(--border)}
+.app-case{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border)}
+.plate{min-height:55vh;position:relative;overflow:hidden}
+.plate-dk{background:var(--charcoal)}.plate-wm{background:var(--warm)}
+.plate-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plate-cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.plate-mark{opacity:.12;width:clamp(120px,20vw,160px)}
+.plate-name{position:absolute;bottom:2rem;left:2rem;right:2rem;font-family:var(--serif);font-size:clamp(24px,4vw,52px);font-weight:300;line-height:1.1}
+.plate-dk .plate-name{color:rgba(247,243,236,.18)}.plate-wm .plate-name{color:rgba(28,26,23,.14)}
+.app-txt{padding:3.5rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:400px}
+.app-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
+.app-num{font-family:var(--serif);font-size:24px;font-weight:300;color:rgba(122,112,102,.25);line-height:1}
+.app-vd{width:1px;height:16px;background:var(--border)}
+.app-cat{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);font-weight:500}
+.app-name{font-family:var(--serif);font-size:clamp(28px,3vw,44px);font-weight:400;color:var(--charcoal);line-height:1.1;margin-bottom:2rem}
+.app-desc{font-size:14px;line-height:1.82;color:var(--stone);font-weight:300;max-width:380px;margin-bottom:3rem}
+.dlv-lbl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);font-weight:500;margin-bottom:1.25rem}
+.dlv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 2rem}
+.dlv-item{display:flex;align-items:center;gap:.75rem;font-size:12px;color:var(--charcoal);font-weight:300}
+.dlv-dash{display:inline-block;width:16px;border-top:1px solid rgba(122,112,102,.25);flex-shrink:0}
+.studio{background:var(--charcoal);border-top:1px solid rgba(255,255,255,.06)}
+.studio-grid{display:grid;grid-template-columns:1fr;min-height:68vh}
+.studio-txt{display:flex;flex-direction:column;justify-content:center;padding:5rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.studio-mark{width:56px;margin-bottom:3.5rem;opacity:.35}
+.studio-eye{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,243,236,.35);font-weight:500;margin-bottom:1.75rem;display:block}
+.studio-h2{font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:300;color:var(--ivory);line-height:1.06;margin-bottom:2.5rem}
+.studio-h2 em{font-style:italic;color:rgba(247,243,236,.55)}
+.studio-desc{font-size:14px;line-height:1.82;color:rgba(247,243,236,.45);font-weight:300;max-width:360px;margin-bottom:3rem}
+.studio-cta{display:inline-flex;align-items:center;gap:1.25rem;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory);font-weight:500;border-bottom:1px solid rgba(247,243,236,.25);padding-bottom:2px;width:fit-content;transition:border-color .3s}
+.studio-cta:hover{border-color:rgba(247,243,236,.55)}
+.studio-cta-line{display:inline-block;width:28px;border-top:1px solid currentColor;transition:width .5s}
+.studio-cta:hover .studio-cta-line{width:48px}
+.studio-plate{display:none;position:relative}
+.footer{background:var(--charcoal-soft);border-top:1px solid rgba(255,255,255,.06);padding:2.25rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.footer-logo{font-family:var(--serif);font-size:13px;letter-spacing:.45em;color:rgba(247,243,236,.55);font-weight:400}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem}
+.footer-link{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,236,.28);font-weight:500;transition:color .2s}
+.footer-link:hover{color:rgba(247,243,236,.6)}
+.footer-copy{font-size:9px;letter-spacing:.14em;color:rgba(247,243,236,.18);font-weight:300}
+@media(min-width:1024px){
+  .nav-inner{padding:0 3rem}.nav-links{display:flex}.nav-cta{display:block}.nav-toggle{display:none}
+  .hero{grid-template-columns:55fr 45fr}
+  .hero-text{padding:5rem 3.5rem 3.5rem;border-bottom:none;border-right:1px solid var(--border);min-height:0}
+  .hero-label{margin-bottom:5rem}.hero-bottom{margin-top:0}
+  .cat-row{display:grid;grid-template-columns:60px 1fr 1.2fr 80px;gap:0;padding:0;align-items:stretch}
+  .cat-num{display:flex;align-items:center;padding:0 2.5rem;border-right:1px solid var(--border)}
+  .cat-main{padding:2.5rem;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
+  .cat-desc{padding:2.5rem;display:flex;align-items:center}
+  .cat-explore-cell{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border)}
+  .cat-explore{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .cat-explore-line,.cat-explore-mobile{display:none}
+  .feat-bar{padding:1.25rem 3rem}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .feat-assets{border-bottom:none;border-right:1px solid var(--border)}
+  .feat-details{padding:4rem 3.5rem 4rem 4rem;min-height:540px}
+  .mani-grid{grid-template-columns:1fr 1fr}
+  .mani-left{padding:7rem 5rem;border-bottom:none;border-right:1px solid var(--border)}
+  .cmp{padding:4rem 2rem 4rem 2.5rem}
+  .pull-row{padding:5rem 2rem 6rem}
+  .apps-hdr{padding:2rem 3rem}
+  .app-case{grid-template-columns:1fr 1fr}
+  .app-case.flip .plate{order:2}.app-case.flip .app-txt{order:1}
+  .plate{min-height:64vh}
+  .app-txt{padding:4rem 3.5rem 4rem 4rem}
+  .studio-grid{grid-template-columns:1fr 1fr}
+  .studio-txt{padding:5rem 4rem 5rem 5rem;border-bottom:none;border-right:1px solid rgba(255,255,255,.06)}
+  .studio-plate{display:block}
+  .footer{flex-direction:row;justify-content:space-between;padding:2.25rem 3rem}
+}
+@media(min-width:1280px){
+  .hero-text{padding:5rem 5rem 3.5rem}
+  .feat-details{padding:4rem 4rem 4rem 5rem}
+  .app-txt{padding:4rem 4rem 4rem 5rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">AVIAN</span>
+    <div class="nav-links">
+      <a href="#" class="nav-link">Brand Systems</a>
+      <a href="#" class="nav-link">Illustrations</a>
+      <a href="#" class="nav-link">Custom</a>
+      <a href="#" class="nav-link">About</a>
+    </div>
+    <a href="#custom" class="nav-cta">Licensing</a>
+    <button class="nav-toggle" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu">
+      <svg width="20" height="13" viewBox="0 0 20 13" fill="none"><line x1="0" y1=".5" x2="20" y2=".5" stroke="currentColor" stroke-width="1"/><line x1="0" y1="6.5" x2="20" y2="6.5" stroke="currentColor" stroke-width="1"/><line x1="0" y1="12.5" x2="20" y2="12.5" stroke="currentColor" stroke-width="1"/></svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="mob">
+    <a href="#">Brand Systems</a><a href="#">Illustrations</a><a href="#">Custom</a><a href="#">About</a><a href="#custom">Licensing</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div>
+      <span class="hero-label">Ready-to-License &middot; Heritage Brand Systems</span>
+      <h1 class="hero-h1">Build a<br>Timeless<br>Brand<br><em>From Original<br>Artwork</em></h1>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-desc">Engraved illustrations, logo systems and identity assets designed for premium businesses.</p>
+      <div class="hero-ctas">
+        <a href="#systems" class="cta-link"><span class="cta-line"></span>Explore Brand Systems</a>
+        <a href="#custom" class="cta-link sec"><span class="cta-line"></span>Custom Branding</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-grid"></div>
+    
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="stat-n">24</div><span class="stat-l">Brand Systems</span></div>
+      <div class="hero-stat"><div class="stat-n">140</div><span class="stat-l">Illustrations</span></div>
+      <div class="hero-stat"><div class="stat-n">300+</div><span class="stat-l">Licenses Issued</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="systems">
+  <a href="#" class="cat-row">
+    <div class="cat-num">01</div>
+    <div class="cat-main"><div class="cat-sub">Complete Identity Foundations</div><h3 class="cat-title">Brand Systems</h3></div>
+    <p class="cat-desc">Built around original engraved symbols. Each system includes logo compositions, illustrated marks, monograms, seals and application assets &mdash; everything needed to launch a premium brand from day one.</p>
+    <div class="cat-explore-cell"><div class="cat-explore">Explore</div></div>
+    <div class="cat-explore-mobile cat-explore"><span class="cat-explore-line"></span>Explore</div>
+  </a>
+  <a href="#" class="cat-row">
+    <div class="cat-num">02</div>
+    <div class="cat-main"><div class="cat-sub">Premium Engraved Artwork</div><h3 class="cat-title">Illustration Assets</h3></div>
+    <p class="cat-desc">Individual animal illustrations, heraldic emblems and decorative ornaments for licensing across print, packaging, apparel and digital applications.</p>
+    <div class="cat-explore-cell"><div class="cat-explore">Explore</div></div>
+    <div class="cat-explore-mobile cat-explore"><span class="cat-explore-line"></span>Explore</div>
+  </a>
+  <a href="#" class="cat-row">
+    <div class="cat-num">03</div>
+    <div class="cat-main"><div class="cat-sub">Made For Your Business</div><h3 class="cat-title">Custom Identity</h3></div>
+    <p class="cat-desc">A fully original brand system built around a custom engraved illustration. The same craft and methodology, applied to your story.</p>
+    <div class="cat-explore-cell"><div class="cat-explore">Explore</div></div>
+    <div class="cat-explore-mobile cat-explore"><span class="cat-explore-line"></span>Explore</div>
+  </a>
+</section>
+
+<section class="featured">
+  <div class="feat-bar">
+    <div class="feat-bar-l"><span class="lbl lbl-st">Featured System</span><span class="bar-div"></span><span class="lbl lbl-br">No. 01 of 24</span></div>
+    <div class="feat-price"><span class="price-n">$349</span><span class="lbl lbl-st">Commercial License</span></div>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-assets">
+      <div class="feat-main">
+        <svg viewBox="0 0 200 218" fill="none">
+          <circle cx="100" cy="105" r="90" stroke="#F7F3EC" stroke-width="1.2"/><circle cx="100" cy="105" r="83" stroke="#F7F3EC" stroke-width=".5"/>
+          <defs><path id="a1" d="M100 105m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+          <text style="font-size:6px;letter-spacing:2.5px;font-family:Jost,sans-serif;font-weight:500" fill="#F7F3EC" opacity=".75"><textPath href="#a1">AVIAN BRANDING · HERITAGE MARKS · EST. MMXXIV ·  </textPath></text>
+          <ellipse cx="108" cy="45" rx="16" ry="14" fill="#F7F3EC"/><path d="M122 42L140 48L122 53Z" fill="#F7F3EC"/>
+          <circle cx="114" cy="43" r="3.8" fill="#1C1A17"/><circle cx="115" cy="43" r="2" fill="#F7F3EC"/>
+          <path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#F7F3EC"/>
+          <ellipse cx="108" cy="118" rx="23" ry="31" fill="#F7F3EC"/>
+          <path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#F7F3EC"/>
+          <path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#F7F3EC"/>
+          <path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#F7F3EC"/>
+          <path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#F7F3EC"/>
+          <path d="M97 147C91 158 88 169 90 180L96 173L100 181L105 165L109 173L113 165L118 181L122 173L128 180C130 169 127 158 121 147Z" fill="#F7F3EC"/>
+          <line x1="101" y1="148" x2="94" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="117" y1="148" x2="124" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M94 170C82 176 75 179 70 184" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M94 170C89 177 88 182 89 186" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M94 170C94 175 96 181 98 184" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M124 170C136 176 143 179 148 184" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M124 170C129 177 130 182 129 186" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M124 170C124 175 122 181 120 184" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="feat-strip">
+        <div class="asset-c">
+          <svg width="85" height="85" viewBox="0 0 120 120" fill="none">
+            <rect width="120" height="120" fill="#F7F3EC"/><rect x="1" y="1" width="118" height="118" stroke="#1C1A17" stroke-width="1"/><rect x="6" y="6" width="108" height="108" stroke="#1C1A17" stroke-width=".4"/>
+            <text x="60" y="80" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:300;letter-spacing:-3px;fill:#1C1A17">AF</text>
+            <line x1="20" y1="93" x2="52" y2="93" stroke="#1C1A17" stroke-width=".5"/><line x1="68" y1="93" x2="100" y2="93" stroke="#1C1A17" stroke-width=".5"/>
+            <text x="60" y="106" text-anchor="middle" style="font-family:'Jost',sans-serif;font-size:6px;letter-spacing:4px;fill:#1C1A17;font-weight:400">MONOGRAM</text>
+          </svg>
+        </div>
+        <div class="asset-c asset-pale">
+          <svg width="95" height="95" viewBox="0 0 140 140" fill="none">
+            <circle cx="70" cy="70" r="70" fill="#1C1A17"/><circle cx="70" cy="70" r="65" stroke="#F7F3EC" stroke-width="1.5"/><circle cx="70" cy="70" r="57" stroke="#F7F3EC" stroke-width=".5"/>
+            <defs><path id="sa1" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+            <text style="font-size:5.5px;letter-spacing:3.5px;font-family:Jost,sans-serif" fill="#F7F3EC"><textPath href="#sa1">AVIAN BRANDING · ORIGINAL MARK ·  </textPath></text>
+            <text x="70" y="83" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-size:50px;font-weight:300;fill:#F7F3EC">A</text>
+            <line x1="44" y1="92" x2="66" y2="92" stroke="#F7F3EC" stroke-width=".5"/><line x1="74" y1="92" x2="96" y2="92" stroke="#F7F3EC" stroke-width=".5"/>
+            <text x="70" y="104" text-anchor="middle" style="font-family:'Jost',sans-serif;font-size:5px;letter-spacing:3px;fill:#F7F3EC;font-weight:400">EST. MMXXIV</text>
+          </svg>
+        </div>
+        <div class="asset-c">
+          <div class="lockup">
+            <svg viewBox="0 0 200 218" fill="none">
+              <circle cx="100" cy="105" r="90" stroke="#1C1A17" stroke-width="1.2"/>
+              <ellipse cx="108" cy="45" rx="16" ry="14" fill="#1C1A17"/><path d="M122 42L140 48L122 53Z" fill="#1C1A17"/>
+              <circle cx="114" cy="43" r="3.8" fill="#F7F3EC"/><circle cx="115" cy="43" r="2" fill="#1C1A17"/>
+              <path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#1C1A17"/>
+              <ellipse cx="108" cy="118" rx="23" ry="31" fill="#1C1A17"/>
+              <path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#1C1A17"/>
+              <path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#1C1A17"/>
+              <path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#1C1A17"/>
+              <path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#1C1A17"/>
+              <path d="M97 147C91 158 88 169 90 180L96 173L100 181L105 165L109 173L113 165L118 181L122 173L128 180C130 169 127 158 121 147Z" fill="#1C1A17"/>
+              <line x1="101" y1="148" x2="94" y2="170" stroke="#1C1A17" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="117" y1="148" x2="124" y2="170" stroke="#1C1A17" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <div class="lockup-name">FALCON</div><div class="lockup-sub">HERITAGE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feat-details">
+      <div>
+        <h2 class="feat-h2">Falcon Heritage<br><em>Identity System</em></h2>
+        <p class="feat-desc">A complete ready-to-license brand foundation built around the timeless symbol of the falcon. Every element needed to launch a premium brand.</p>
+        <svg class="orn" viewBox="0 0 100 16" fill="none"><line x1="0" y1="8" x2="36" y2="8" stroke="#D8D0BE" stroke-width=".6"/><circle cx="44" cy="8" r="3.5" stroke="#D8D0BE" stroke-width=".6"/><circle cx="50" cy="8" r="1.5" fill="#D8D0BE"/><circle cx="56" cy="8" r="3.5" stroke="#D8D0BE" stroke-width=".6"/><line x1="64" y1="8" x2="100" y2="8" stroke="#D8D0BE" stroke-width=".6"/></svg>
+        <div class="spec"><span class="spec-t">Logo System</span><span class="spec-d">Primary, secondary and horizontal lockups</span></div>
+        <div class="spec"><span class="spec-t">Bird Marks</span><span class="spec-d">6 illustrated falcon variations</span></div>
+        <div class="spec"><span class="spec-t">Monograms</span><span class="spec-d">Three letterform combinations with frame options</span></div>
+        <div class="spec"><span class="spec-t">Graphic Assets</span><span class="spec-d">Borders, dividers, ornaments and seals</span></div>
+        <div class="spec"><span class="spec-t">Application Guide</span><span class="spec-d">Usage specifications and file formats</span></div>
+      </div>
+      <div class="feat-actions"><a href="#" class="btn-p">License This System</a><a href="#" class="btn-s">Preview</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="mani-grid">
+    <div class="mani-left">
+      <span class="sec-label">What We Sell</span>
+      <h2 class="mani-h2">More than<br><em>an illustration.</em><br>A complete<br>foundation for<br>building a brand.</h2>
+      <svg class="orn" viewBox="0 0 100 16" fill="none"><line x1="0" y1="8" x2="36" y2="8" stroke="#C4B898" stroke-width=".6"/><circle cx="44" cy="8" r="3.5" stroke="#C4B898" stroke-width=".6"/><circle cx="50" cy="8" r="1.5" fill="#C4B898"/><circle cx="56" cy="8" r="3.5" stroke="#C4B898" stroke-width=".6"/><line x1="64" y1="8" x2="100" y2="8" stroke="#C4B898" stroke-width=".6"/></svg>
+    </div>
+    <div class="compare-grid">
+      <div class="cmp">
+        <div class="cmp-lbl cmp-trad">Traditional Licensing</div>
+        <div class="cmp-vis">
+          <svg width="90" height="98" viewBox="0 0 200 218" fill="none">
+            <circle cx="100" cy="105" r="90" stroke="#B0A898" stroke-width="1.2"/>
+            <ellipse cx="108" cy="45" rx="16" ry="14" fill="#B0A898"/><path d="M122 42L140 48L122 53Z" fill="#B0A898"/>
+            <path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#B0A898"/>
+            <ellipse cx="108" cy="118" rx="23" ry="31" fill="#B0A898"/>
+            <path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#B0A898"/>
+            <path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#B0A898"/>
+            <path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#B0A898"/>
+            <path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#B0A898"/>
+          </svg>
+        </div>
+        <p class="cmp-h3 mt">Single Illustration</p>
+        <ul class="cmp-list"><li class="mt"><span class="d"></span>One asset file</li><li class="mt"><span class="d"></span>No brand context</li><li class="mt"><span class="d"></span>You build the rest</li></ul>
+      </div>
+      <div class="cmp">
+        <div class="cmp-lbl cmp-avian">Avian Branding</div>
+        <div class="cmp-vis">
+          <div class="avian-kit">
+            <div class="avian-row">
+              <div class="dk-box"><svg viewBox="0 0 200 218" fill="none"><ellipse cx="108" cy="45" rx="16" ry="14" fill="#F7F3EC"/><path d="M122 42L140 48L122 53Z" fill="#F7F3EC"/><path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#F7F3EC"/><ellipse cx="108" cy="118" rx="23" ry="31" fill="#F7F3EC"/><path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#F7F3EC"/><path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#F7F3EC"/><path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#F7F3EC"/><path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#F7F3EC"/></svg></div>
+              <svg width="40" height="40" viewBox="0 0 120 120" fill="none"><rect width="120" height="120" fill="#F7F3EC"/><rect x="1" y="1" width="118" height="118" stroke="#1C1A17" stroke-width="1"/><text x="60" y="80" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:300;letter-spacing:-3px;fill:#1C1A17">AF</text></svg>
+              <svg width="40" height="40" viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="70" fill="#1C1A17"/><circle cx="70" cy="70" r="65" stroke="#F7F3EC" stroke-width="1.5"/><text x="70" y="83" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-size:50px;font-weight:300;fill:#F7F3EC">A</text></svg>
+            </div>
+            <div class="avian-type"><span>FALCON</span></div>
+          </div>
+        </div>
+        <p class="cmp-h3">Complete System</p>
+        <ul class="cmp-list"><li><span class="d d-br"></span>Full logo system</li><li><span class="d d-br"></span>Monograms &amp; seals</li><li><span class="d d-br"></span>Ready from day one</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="pull-row">
+    <svg class="orn-c" viewBox="0 0 100 16" fill="none"><line x1="0" y1="8" x2="36" y2="8" stroke="#C4B898" stroke-width=".6"/><circle cx="44" cy="8" r="3.5" stroke="#C4B898" stroke-width=".6"/><circle cx="50" cy="8" r="1.5" fill="#C4B898"/><circle cx="56" cy="8" r="3.5" stroke="#C4B898" stroke-width=".6"/><line x1="64" y1="8" x2="100" y2="8" stroke="#C4B898" stroke-width=".6"/></svg>
+    <p class="pull-q">&ldquo;The foundation of a premium brand &mdash; without paying for a full agency project.&rdquo;</p>
+  </div>
+</section>
+
+<section class="apps">
+  <div class="apps-hdr"><span class="lbl lbl-st">Brand Applications</span></div>
+  <div class="app-case">
+    <div class="plate plate-dk">
+      <svg class="plate-svg" preserveAspectRatio="none"><defs><pattern id="h1" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(247,243,236,.035)" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#h1)"/></svg>
+      <div class="plate-cnt"><svg class="plate-mark" viewBox="0 0 200 218" fill="none"><circle cx="100" cy="105" r="90" stroke="#F7F3EC" stroke-width="1.2"/><ellipse cx="108" cy="45" rx="16" ry="14" fill="#F7F3EC"/><path d="M122 42L140 48L122 53Z" fill="#F7F3EC"/><path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#F7F3EC"/><ellipse cx="108" cy="118" rx="23" ry="31" fill="#F7F3EC"/><path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#F7F3EC"/><path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#F7F3EC"/><path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#F7F3EC"/><path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#F7F3EC"/><path d="M97 147C91 158 88 169 90 180L96 173L100 181L105 165L109 173L113 165L118 181L122 173L128 180C130 169 127 158 121 147Z" fill="#F7F3EC"/><line x1="101" y1="148" x2="94" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/><line x1="117" y1="148" x2="124" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+      <p class="plate-name">Black Falcon Club</p>
+    </div>
+    <div class="app-txt">
+      <div><div class="app-hdr"><span class="app-num">01</span><span class="app-vd"></span><span class="app-cat">Private Members Club</span></div><h3 class="app-name">Black Falcon Club</h3><p class="app-desc">Membership cards, correspondence stationery and embossed wax seals for an exclusive private club. The falcon mark debossed on black card stock. Seals pressed in deep navy wax.</p></div>
+      <div><div class="dlv-lbl">Applications</div><div class="dlv-grid"><div class="dlv-item"><span class="dlv-dash"></span>Membership Card</div><div class="dlv-item"><span class="dlv-dash"></span>Wax Seal</div><div class="dlv-item"><span class="dlv-dash"></span>Correspondence Stationery</div><div class="dlv-item"><span class="dlv-dash"></span>Member Welcome Kit</div></div></div>
+    </div>
+  </div>
+  <div class="app-case flip">
+    <div class="plate plate-wm">
+      <svg class="plate-svg" preserveAspectRatio="none"><defs><pattern id="h2" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(28,26,23,.045)" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#h2)"/></svg>
+      <div class="plate-cnt"><svg class="plate-mark" viewBox="0 0 200 218" fill="none"><circle cx="100" cy="105" r="90" stroke="#1C1A17" stroke-width="1.2"/><ellipse cx="108" cy="45" rx="16" ry="14" fill="#1C1A17"/><path d="M122 42L140 48L122 53Z" fill="#1C1A17"/><path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#1C1A17"/><ellipse cx="108" cy="118" rx="23" ry="31" fill="#1C1A17"/><path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#1C1A17"/><path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#1C1A17"/><path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#1C1A17"/><path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#1C1A17"/></svg></div>
+      <p class="plate-name">Falcon Garage</p>
+    </div>
+    <div class="app-txt">
+      <div><div class="app-hdr"><span class="app-num">02</span><span class="app-vd"></span><span class="app-cat">Custom Motor Works</span></div><h3 class="app-name">Falcon Garage</h3><p class="app-desc">Die-cast metal badges, enamel workshop signage and embroidered chest patches for a premium custom motorcycle workshop. The mark etched directly into raw steel.</p></div>
+      <div><div class="dlv-lbl">Applications</div><div class="dlv-grid"><div class="dlv-item"><span class="dlv-dash"></span>Metal Badge</div><div class="dlv-item"><span class="dlv-dash"></span>Workshop Enamel Sign</div><div class="dlv-item"><span class="dlv-dash"></span>Embroidered Patch</div><div class="dlv-item"><span class="dlv-dash"></span>Vehicle Tag</div></div></div>
+    </div>
+  </div>
+  <div class="app-case">
+    <div class="plate plate-dk">
+      <svg class="plate-svg" preserveAspectRatio="none"><defs><pattern id="h3" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(247,243,236,.035)" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#h3)"/></svg>
+      <div class="plate-cnt"><svg class="plate-mark" viewBox="0 0 200 218" fill="none"><circle cx="100" cy="105" r="90" stroke="#F7F3EC" stroke-width="1.2"/><ellipse cx="108" cy="45" rx="16" ry="14" fill="#F7F3EC"/><path d="M122 42L140 48L122 53Z" fill="#F7F3EC"/><path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#F7F3EC"/><ellipse cx="108" cy="118" rx="23" ry="31" fill="#F7F3EC"/><path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#F7F3EC"/><path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#F7F3EC"/><path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#F7F3EC"/><path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#F7F3EC"/></svg></div>
+      <p class="plate-name">Falcon Distillery</p>
+    </div>
+    <div class="app-txt">
+      <div><div class="app-hdr"><span class="app-num">03</span><span class="app-vd"></span><span class="app-cat">Small Batch Spirits</span></div><h3 class="app-name">Falcon Distillery</h3><p class="app-desc">Hand-applied bottle labels, silk-screened gift boxes and barrel seals for an artisan single malt distillery. Printed in two inks on 300gsm cotton paper.</p></div>
+      <div><div class="dlv-lbl">Applications</div><div class="dlv-grid"><div class="dlv-item"><span class="dlv-dash"></span>Bottle Label</div><div class="dlv-item"><span class="dlv-dash"></span>Gift Packaging</div><div class="dlv-item"><span class="dlv-dash"></span>Barrel Seal</div><div class="dlv-item"><span class="dlv-dash"></span>Display Card</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="custom">
+  <div class="studio-grid">
+    <div class="studio-txt">
+      <svg class="studio-mark" viewBox="0 0 200 218" fill="none"><circle cx="100" cy="105" r="90" stroke="#F7F3EC" stroke-width="1.2"/><circle cx="100" cy="105" r="83" stroke="#F7F3EC" stroke-width=".5"/><ellipse cx="108" cy="45" rx="16" ry="14" fill="#F7F3EC"/><path d="M122 42L140 48L122 53Z" fill="#F7F3EC"/><path d="M96 57C93 65 92 76 93 88L124 88C125 76 124 65 121 57C117 51 100 50 96 57Z" fill="#F7F3EC"/><ellipse cx="108" cy="118" rx="23" ry="31" fill="#F7F3EC"/><path d="M90 92C72 83 46 70 14 76C4 80 2 91 5 99C26 86 60 91 87 108Z" fill="#F7F3EC"/><path d="M87 108C61 110 34 119 8 132C2 143 6 152 18 149C46 140 72 129 89 124Z" fill="#F7F3EC"/><path d="M126 92C144 83 168 70 198 76C208 80 210 91 207 99C186 86 152 91 121 108Z" fill="#F7F3EC"/><path d="M121 108C147 110 174 119 200 132C206 143 202 152 190 149C162 140 136 129 119 124Z" fill="#F7F3EC"/><path d="M97 147C91 158 88 169 90 180L96 173L100 181L105 165L109 173L113 165L118 181L122 173L128 180C130 169 127 158 121 147Z" fill="#F7F3EC"/><line x1="101" y1="148" x2="94" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/><line x1="117" y1="148" x2="124" y2="170" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <span class="studio-eye">Custom Studio</span>
+      <h2 class="studio-h2">Need Something<br><em>Unique?</em></h2>
+      <p class="studio-desc">The same engraving style can become a fully original identity created for your business. From concept to complete brand system.</p>
+      <a href="#" class="studio-cta">Request Custom Project<span class="studio-cta-line"></span></a>
+    </div>
+    <div class="studio-plate plate plate-dk">
+      <svg class="plate-svg" preserveAspectRatio="none"><defs><pattern id="h4" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(247,243,236,.035)" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#h4)"/></svg>
+      <div class="plate-cnt" style="opacity:.07">
+        <svg width="180" height="180" viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="70" fill="#1C1A17"/><circle cx="70" cy="70" r="65" stroke="#F7F3EC" stroke-width="1.5"/><circle cx="70" cy="70" r="57" stroke="#F7F3EC" stroke-width=".5"/><defs><path id="ss" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text style="font-size:5.5px;letter-spacing:3.5px;font-family:Jost,sans-serif" fill="#F7F3EC"><textPath href="#ss">AVIAN BRANDING · ORIGINAL MARK ·  </textPath></text><text x="70" y="83" text-anchor="middle" style="font-family:'Fraunces',Georgia,serif;font-size:50px;font-weight:300;fill:#F7F3EC">A</text><line x1="44" y1="92" x2="66" y2="92" stroke="#F7F3EC" stroke-width=".5"/><line x1="74" y1="92" x2="96" y2="92" stroke="#F7F3EC" stroke-width=".5"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer-logo">AVIAN</span>
+  <div class="footer-links"><a href="#" class="footer-link">Systems</a><a href="#" class="footer-link">Illustrations</a><a href="#" class="footer-link">Custom</a><a href="#" class="footer-link">Licensing</a><a href="#" class="footer-link">Terms</a><a href="#" class="footer-link">Contact</a></div>
+  <span class="footer-copy">&copy; MMXXIV Avian Branding</span>
+</footer>
+
+</body>
+</html>
